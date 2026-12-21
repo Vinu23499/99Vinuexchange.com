@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>99 VINU EXCHANGE — Demo</title>
+<style>
+:root{--navy:#102b55;--blue:#1769d2;--sky:#eaf3ff;--ink:#17243a;--muted:#65748b;--line:#dce6f2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{background:linear-gradient(120deg,#0d2851,#1769d2);color:#fff;padding:18px 5vw;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:22px;letter-spacing:.5px}.brand span{color:#bcdcff}
+nav{display:flex;gap:8px;flex-wrap:wrap}button{border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}button.secondary{background:#e8f1ff;color:#174b91}button.ghost{background:#ffffff20;color:#fff;border:1px solid #ffffff50}
+main{max-width:1100px;margin:28px auto;padding:0 18px}.hero{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;box-shadow:0 8px 28px #183b6510}.hero h1{margin:0 0 6px;font-size:clamp(25px,4vw,38px);color:var(--navy)}.muted{color:var(--muted)}.notice{background:#fff8e6;border:1px solid #f0d48b;color:#76500a;padding:12px 15px;border-radius:12px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px;margin-top:18px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 5px 20px #183b6508}.card h3{margin:0 0 8px;color:var(--navy)}.pill{display:inline-block;background:var(--sky);color:#1557a8;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:800}.match{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.match:last-child{border:0}.team{font-weight:750}.score{color:var(--muted);font-size:13px}.odds{display:flex;gap:6px}.odds button{padding:7px 10px;background:#eaf3ff;color:#154d91;border:1px solid #cfe1fa}.wallet{font-size:28px;font-weight:900;color:var(--blue)}.field{width:100%;padding:11px 12px;border:1px solid #cbd8e8;border-radius:9px;margin:6px 0 12px;font:inherit}.hidden{display:none}.foot{text-align:center;color:var(--muted);padding:28px 12px;font-size:13px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px;text-transform:uppercase}
+@media(max-width:600px){header{padding:15px 18px}.hero{padding:18px}.match{align-items:flex-start}.odds{flex-wrap:wrap}}
+</style></head>
+<body>
+<header><div class="brand">99 <span>VINU</span> EXCHANGE</div><nav><button class="ghost" onclick="show('home')">Home</button><button class="ghost" onclick="show('account')">My account</button><button class="ghost" onclick="show('admin')">Admin demo</button></nav></header>
+<main>
+<section id="home">
+<div class="hero"><div><span class="pill">SPORTS DEMO</span><h1>Sports exchange experience</h1><div class="muted">Follow sample fixtures and explore a safe, points-only demonstration.</div></div><div><div class="muted">Demo points balance</div><div class="wallet" id="balance">1,000 pts</div></div></div>
+<div class="notice"><b>Demo only:</b> This site does not accept deposits, withdrawals, cash, or real-money wagers. Demo points have no monetary value.</div>
+<h2>Featured matches</h2><div class="grid" id="matches"></div>
+</section>
+<section id="account" class="hidden">
+<div class="card"><h2>My demo account</h2><p class="muted">This is a local demonstration profile. No personal or payment details are collected.</p><label>Display name</label><input class="field" id="displayName" value="Demo User"><button onclick="saveName()">Save profile</button><p id="profileMsg" class="muted"></p><h3>Demo wallet</h3><div class="wallet" id="balance2">1,000 pts</div><p class="muted">Points are for demonstration only and cannot be redeemed.</p></div>
+</section>
+<section id="admin" class="hidden">
+<div class="card" id="adminLogin"><span class="pill">ADMIN PREVIEW</span><h2>Admin sign in</h2><p class="muted">Sample credentials are included for preview only. Do not use this client-side demo for a live service.</p><label>Admin ID</label><input class="field" id="adminId" placeholder="Enter admin ID"><label>Password</label><input class="field" id="adminPw" type="password" placeholder="Enter password"><button onclick="loginAdmin()">Sign in</button><p id="loginMsg" class="muted"></p><p class="muted">Demo ID: <b>admin</b> &nbsp; Demo password: <b>VinuDemo99!</b></p></div>
+<div class="hidden" id="adminPanel"><div class="hero"><div><span class="pill">ADMIN PANEL</span><h1>Dashboard overview</h1><div class="muted">Demo data only · no payment controls</div></div><button class="secondary" onclick="logoutAdmin()">Sign out</button></div>
+<div class="grid"><div class="card"><div class="muted">Demo users</div><div class="wallet">128</div></div><div class="card"><div class="muted">Listed matches</div><div class="wallet">3</div></div><div class="card"><div class="muted">Demo points issued</div><div class="wallet">128k</div></div></div>
+<div class="card" style="margin-top:16px"><h3>Match management preview</h3><table><thead><tr><th>Fixture</th><th>Status</th><th>Mode</th></tr></thead><tbody><tr><td>India vs Australia</td><td>Scheduled</td><td>Demo</td></tr><tr><td>Chennai vs Mumbai</td><td>Scheduled</td><td>Demo</td></tr><tr><td>Arsenal vs Chelsea</td><td>Scheduled</td><td>Demo</td></tr></tbody></table></div>
+</div></section>
+</main><div class="foot">© 99 VINU EXCHANGE · Educational demonstration · No real-money gaming or payment functionality</div>
+<script>
+let points=1000;
+const fixtures=[{sport:"CRICKET",a:"India",b:"Australia",time:"Sample fixture · 7:30 PM"},{sport:"CRICKET",a:"Chennai",b:"Mumbai",time:"Sample fixture · 3:30 PM"},{sport:"FOOTBALL",a:"Arsenal",b:"Chelsea",time:"Sample fixture · 8:00 PM"}];
+function render(){document.getElementById('balance').textContent=points.toLocaleString()+' pts';document.getElementById('balance2').textContent=points.toLocaleString()+' pts';document.getElementById('matches').innerHTML=fixtures.map((m,i)=>`<div class="card"><span class="pill">${m.sport}</span><div class="match"><div><div class="team">${m.a}</div><div class="score">vs</div><div class="team">${m.b}</div></div><div class="score">${m.time}</div></div><p class="muted">Illustrative demo prices (not live odds)</p><div class="odds"><button onclick="demoPick('${m.a}')">${m.a} · 1.90</button><button onclick="demoPick('${m.b}')">${m.b} · 1.90</button></div></div>`).join('')}
+function demoPick(team){alert('Demo selection only: '+team+'. No wager has been placed and no money is involved.')}
+function show(id){['home','account','admin'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));}
+function saveName(){document.getElementById('profileMsg').textContent='Profile saved for this preview.'}
+function loginAdmin(){let ok=document.getElementById('adminId').value==='admin'&&document.getElementById('adminPw').value==='VinuDemo99!';document.getElementById('loginMsg').textContent=ok?'Signed in to demo admin preview.':'Incorrect demo credentials.';if(ok){document.getElementById('adminLogin').classList.add('hidden');document.getElementById('adminPanel').classList.remove('hidden')}}
+function logoutAdmin(){document.getElementById('adminPanel').classList.add('hidden');document.getElementById('adminLogin').classList.remove('hidden');document.getElementById('adminPw').value=''}
+render();
+</script></body></html>
